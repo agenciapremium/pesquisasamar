@@ -1,0 +1,1301 @@
+Desenvolva um sistema de pesquisa que será separado em 2, o primeiro um NPS simples. E ao responder o usuário será incetivado a preecher a pesquisa de satisfação. Ela será mais complexa, separada em 3 blocos: Dados Basicos, Perguntas Qualitativas e Feedback Final. Abaixo deixo o esquema, textual, da pesquisa e também o código sugerido para o banco de dados (esse a prioridade é que seja atomico, mas que permita consultas estruturadas). Deverá ser criado também um DASHBOARD, com as seguintes telas e cada qual com suas métricas.
+Tela: GERAL
+Filtros: Período, Unidade;
+Métricas:
+	- Total de respostas;
+	- NPS;
+	- Número de Detratores;
+	- Número de Neutros;
+	- Número de Promotores.
+	- Pergunta aberta;
+	- Dados dos respondentes (Data da resposta, Nome, Telefone, E-mail).
+
+Tela: NPS
+Filtros: Período, Unidade.
+Métricas (Separadas por Serviços):
+	- Total de respostas;
+	- NPS;
+	- Número de Detratores;
+	- Número de Neutros;
+	- Número de Promotores.
+
+Tela: Unidades
+Filtros: Período, Serviço.
+Métricas (Separadas por Serviços):
+	- Total de respostas;
+	- NPS;
+	- Número de Detratores;
+	- Número de Neutros;
+	- Número de Promotores;
+	- Itens (Ex.: Recepção, Tempo de Espera, Equipe Médica - Isso irá variar de acordo com os serviço selecionado no filtro).
+
+Na tela geral também deverá ser implementado uma função onde o usuário ativo poderá selecionar um paciente especifico (que respondeu a pesquisa) e anexar anotações gerais, que serão salvas por data de cadastro (será um histórico salvo de contatos da equipe de atendimento para solucionar possíveis problemas).
+
+Deverá ser feito um CRUD básico para cadastro de novos usuários com três níveis de acesso principais:
+	- Admin (poderá ter controle total)
+	- Visualizador (Poderá apenas ver os dados no dashboard e aplicar filtros);
+	- Gestor (Poderá incluir anotações sobre os pacientes).
+
+Estrutura da pesquisa:
+BLOCO 1 - NPS																									
+[TEXTO] Crescemos com a sua opinião																									
+	[P1] [OBRIGATÓRIO] - Em uma escala de 0 a 10, o quanto você recomendaria a Rede Hospitalar Samar para um amigo ou familiar?																								
+BLOCO 2 - PESQUISA DE SATISFAÇÃO																									
+	[P2] [Obrigatório] - Nome																								
+	[P3] [Obrigatório] - WhatsApp																								
+	[P4] [Obrigatório] - E-mail																								
+	[P5] [Obrigatório] - Data de atendimento																								
+	[P6] [Obrigatório] - Você leu e aceita as Políticas de Privacidade da Rede Hospitalar Samar? (https://lp.hospitalsamar.com.br/politica-de-privacidade/)																								
+BLOCO 3 - (Perguntas por serviço)																									
+	[P7] [Obrigatório] - Selecione a unidade																								
+		- Samar Porto Velho																							
+			[P8] [Obrigatório] - Onde você foi atendido?																						
+			- Hospital Samar																						
+				[P9] [Obrigatório] - Selecione o serviço																					
+				- Pronto Socorro																					
+[TEXTO] Responda com seu grau de satisfação quanto a cada item.																									
+					[P10] [Obrigatório] - Recepção																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P11] [Obrigatório] - Tempo de espera																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P12] [Obrigatório] - Equipe médica																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P13] [Obrigatório] - Equipe de enfermagem																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P14] [Obrigatório] - Limpeza																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P15] [Obrigatório] - Instalações Físicas																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+				- Internação																					
+[TEXTO] Responda com seu grau de satisfação quanto a cada item.																									
+					[P16] [Obrigatório] - Recepção																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P17] [Obrigatório] - Tempo de espera																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P18] [Obrigatório] - Equipe médica																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P19] [Obrigatório] - Equipe de enfermagem																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P20] [Obrigatório] - Alimentação																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P21] [Obrigatório] - Limpeza																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P22] [Obrigatório] - Instalações Físicas																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+				- UTI Geral																					
+[TEXTO] Responda com seu grau de satisfação quanto a cada item.																									
+					[P23] [Obrigatório] - Equipe médica																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P24] [Obrigatório] - Equipe de enfermagem																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P25] [Obrigatório] - Alimentação																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P26] [Obrigatório] - Limpeza																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P27] [Obrigatório] - Instalações Físicas																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+				- UTI Neonatal																					
+[TEXTO] Responda com seu grau de satisfação quanto a cada item.																									
+					[P28] [Obrigatório] - Equipe médica																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P29] [Obrigatório] - Equipe de enfermagem																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P30] [Obrigatório] - Alimentação																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P31] [Obrigatório] - Limpeza																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P32] [Obrigatório] - Instalações Físicas																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+				- UTI Pediátrica																					
+[TEXTO] Responda com seu grau de satisfação quanto a cada item.																									
+					[P33] [Obrigatório] - Equipe médica																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P34] [Obrigatório] - Equipe de enfermagem																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P35] [Obrigatório] - Alimentação																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P36] [Obrigatório] - Limpeza																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P37] [Obrigatório] - Instalações Físicas																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+				- Cirurgia																					
+[TEXTO] Responda com seu grau de satisfação quanto a cada item.																									
+					[P38] [Obrigatório] - Recepção																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P39] [Obrigatório] - Tempo de espera																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P40] [Obrigatório] - Equipe médica																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P41] [Obrigatório] - Equipe de enfermagem																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P42] [Obrigatório] - Instalações Físicas																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+			- Centro Médico																						
+[TEXTO] Responda com seu grau de satisfação quanto a cada item.																									
+					[P43] [Obrigatório] - Agendamento																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P44] [Obrigatório] - Recepção																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P45] [Obrigatório] - Tempo de espera																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P46] [Obrigatório] - Equipe médica																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P47] [Obrigatório] - Limpeza																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P48] [Obrigatório] - Instalações Físicas																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+			- Centro de Imagem																						
+[TEXTO] Responda com seu grau de satisfação quanto a cada item.																									
+					[P49] [Obrigatório] - Agendamento																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P50] [Obrigatório] - Recepção																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P51] [Obrigatório] - Tempo de espera																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P52] [Obrigatório] - Equipe técnica																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P53] [Obrigatório] - Entrega de Resultados																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P54] [Obrigatório] - Instalações Físicas																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+			- Laboratório Análise Clínica																						
+[TEXTO] Responda com seu grau de satisfação quanto a cada item.																									
+					[P55] [Obrigatório] - Recepção																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P56] [Obrigatório] - Tempo de espera																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P57] [Obrigatório] - Equipe técnica																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P58] [Obrigatório] - Entrega de Resultados																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P59] [Obrigatório] - Instalações Físicas																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+			- Unidade Cardiologia																						
+[TEXTO] Responda com seu grau de satisfação quanto a cada item.																									
+					[P60] [Obrigatório] - Agendamento																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P61] [Obrigatório] - Recepção																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P62] [Obrigatório] - Tempo de espera																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P63] [Obrigatório] - Equipe médica																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P64] [Obrigatório] - Equipe de enfermagem																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P65] [Obrigatório] - Instalações Físicas																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+			- Unidade Oncologia																						
+[TEXTO] Responda com seu grau de satisfação quanto a cada item.																									
+					[P66] [Obrigatório] - Agendamento																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P67] [Obrigatório] - Recepção																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P68] [Obrigatório] - Tempo de espera																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P69] [Obrigatório] - Equipe médica																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P70] [Obrigatório] - Equipe de enfermagem																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P71] [Obrigatório] - Instalações Físicas																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+		- Samar Ji-Paraná																							
+			[P8] [Obrigatório] - Onde você foi atendido?																						
+			- Hospital Samar																						
+				[P9] [Obrigatório] - Selecione o serviço																					
+				- Pronto Socorro																					
+[TEXTO] Responda com seu grau de satisfação quanto a cada item.																									
+					[P10] [Obrigatório] - Recepção																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P11] [Obrigatório] - Tempo de espera																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P12] [Obrigatório] - Equipe médica																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P13] [Obrigatório] - Equipe de enfermagem																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P14] [Obrigatório] - Limpeza																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P14] [Obrigatório] - Instalações Físicas																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+				- Internação																					
+[TEXTO] Responda com seu grau de satisfação quanto a cada item.																									
+					[P10] [Obrigatório] - Recepção																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P11] [Obrigatório] - Tempo de espera																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P12] [Obrigatório] - Equipe médica																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P13] [Obrigatório] - Equipe de enfermagem																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P13] [Obrigatório] - Alimentação																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P13] [Obrigatório] - Limpeza																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P14] [Obrigatório] - Instalações Físicas																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+				- UTI Geral																					
+[TEXTO] Responda com seu grau de satisfação quanto a cada item.																									
+					[P12] [Obrigatório] - Equipe médica																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P13] [Obrigatório] - Equipe de enfermagem																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P13] [Obrigatório] - Alimentação																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P13] [Obrigatório] - Limpeza																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P14] [Obrigatório] - Instalações Físicas																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+				- Cirurgia																					
+[TEXTO] Responda com seu grau de satisfação quanto a cada item.																									
+					[P10] [Obrigatório] - Recepção																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P11] [Obrigatório] - Tempo de espera																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P12] [Obrigatório] - Equipe médica																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P13] [Obrigatório] - Equipe de enfermagem																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P14] [Obrigatório] - Instalações Físicas																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+			- Centro de Imagem																						
+[TEXTO] Responda com seu grau de satisfação quanto a cada item.																									
+					[P10] [Obrigatório] - Agendamento																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P10] [Obrigatório] - Recepção																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P11] [Obrigatório] - Tempo de espera																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P12] [Obrigatório] - Equipe técnica																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P13] [Obrigatório] - Entrega de Resultados																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P14] [Obrigatório] - Instalações Físicas																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+			- Laboratório Análise Clínica																						
+[TEXTO] Responda com seu grau de satisfação quanto a cada item.																									
+					[P10] [Obrigatório] - Recepção																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P11] [Obrigatório] - Tempo de espera																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P12] [Obrigatório] - Equipe técnica																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P13] [Obrigatório] - Entrega de Resultados																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P14] [Obrigatório] - Instalações Físicas																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+		- Samar Cacoal																							
+			[P8] [Obrigatório] - Onde você foi atendido?																						
+			- Hospital Samar																						
+				[P9] [Obrigatório] - Selecione o serviço																					
+				- Pronto Socorro																					
+[TEXTO] Responda com seu grau de satisfação quanto a cada item.																									
+					[P10] [Obrigatório] - Recepção																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P11] [Obrigatório] - Tempo de espera																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P12] [Obrigatório] - Equipe médica																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P13] [Obrigatório] - Equipe de enfermagem																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P13] [Obrigatório] - Limpeza																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P14] [Obrigatório] - Instalações Físicas																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+				- Internação																					
+[TEXTO] Responda com seu grau de satisfação quanto a cada item.																									
+					[P10] [Obrigatório] - Recepção																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P11] [Obrigatório] - Tempo de espera																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P12] [Obrigatório] - Equipe médica																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P13] [Obrigatório] - Equipe de enfermagem																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P13] [Obrigatório] - Alimentação																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P13] [Obrigatório] - Limpeza																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P14] [Obrigatório] - Instalações Físicas																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+				- UTI Geral																					
+[TEXTO] Responda com seu grau de satisfação quanto a cada item.																									
+					[P12] [Obrigatório] - Equipe médica																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P13] [Obrigatório] - Equipe de enfermagem																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P13] [Obrigatório] - Alimentação																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P13] [Obrigatório] - Limpeza																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P14] [Obrigatório] - Instalações Físicas																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+				- Cirurgia																					
+[TEXTO] Responda com seu grau de satisfação quanto a cada item.																									
+					[P10] [Obrigatório] - Recepção																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P11] [Obrigatório] - Tempo de espera																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P12] [Obrigatório] - Equipe médica																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P13] [Obrigatório] - Equipe de enfermagem																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P14] [Obrigatório] - Instalações Físicas																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+			- Centro Médico																						
+[TEXTO] Responda com seu grau de satisfação quanto a cada item.																									
+					[P10] [Obrigatório] - Agendamento																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P10] [Obrigatório] - Recepção																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P11] [Obrigatório] - Tempo de espera																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P12] [Obrigatório] - Equipe médica																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P14] [Obrigatório] - Instalações Físicas																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+			- Centro de Imagem																						
+[TEXTO] Responda com seu grau de satisfação quanto a cada item.																									
+					[P10] [Obrigatório] - Agendamento																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P10] [Obrigatório] - Recepção																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P11] [Obrigatório] - Tempo de espera																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P12] [Obrigatório] - Equipe técnica																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P13] [Obrigatório] - Entrega de Resultados																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P14] [Obrigatório] - Instalações Físicas																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+			- Laboratório Análise Clínica																						
+[TEXTO] Responda com seu grau de satisfação quanto a cada item.																									
+					[P10] [Obrigatório] - Recepção																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P11] [Obrigatório] - Tempo de espera																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P12] [Obrigatório] - Equipe técnica																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P13] [Obrigatório] - Entrega de Resultados																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P14] [Obrigatório] - Instalações Físicas																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+			- Unidade Cardiologia																						
+[TEXTO] Responda com seu grau de satisfação quanto a cada item.																									
+					[P13] [Obrigatório] - Agendamento																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P10] [Obrigatório] - Recepção																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P11] [Obrigatório] - Tempo de espera																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P12] [Obrigatório] - Equipe médica																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P13] [Obrigatório] - Equipe de enfermagem																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+					[P14] [Obrigatório] - Instalações Físicas																				
+					- Muito Satisfatório																				
+					- Satisfeito																				
+					- Indiferente																				
+					- Insatisfeito																				
+					- Muito Insatisfeito																				
+BLOCO 4 - (Final de toda a Pesquisa de Satisfação)																									
+[P72] - Deixe aqui sua crítica, sugestão ou elogio (opcional)																									
+
+Sugestão de modelagem o banco de dados:
+-- ============================================================
+-- 0001_init_satisfaction_survey.sql
+-- Banco atômico para Pesquisa de Satisfação + NPS (PostgreSQL)
+-- ============================================================
+
+-- Tipos auxiliares
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM pg_type WHERE typname = 'answer_type') THEN
+    CREATE TYPE answer_type AS ENUM ('text','email','phone','date','boolean','int','likert5','nps0_10');
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_type WHERE typname = 'channel') THEN
+    CREATE TYPE channel AS ENUM ('web','qr','sms','whatsapp','email','kiosk');
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_type WHERE typname = 'touchpoint') THEN
+    CREATE TYPE touchpoint AS ENUM ('pos_atendimento','pos_alta','pos_exame','pos_consulta','outro');
+  END IF;
+END$$;
+
+-- Pessoas (PII separado)
+CREATE TABLE IF NOT EXISTS person (
+  person_id    BIGSERIAL PRIMARY KEY,
+  full_name    TEXT NOT NULL,
+  whatsapp     TEXT NOT NULL,
+  email        TEXT NOT NULL,
+  created_at   TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (whatsapp, email)
+);
+
+-- Log de consentimento (política de privacidade)
+CREATE TABLE IF NOT EXISTS consent_log (
+  consent_id     BIGSERIAL PRIMARY KEY,
+  person_id      BIGINT NOT NULL REFERENCES person(person_id) ON DELETE RESTRICT,
+  policy_url     TEXT NOT NULL,
+  policy_version TEXT NOT NULL,             -- ex.: hash/versão da página
+  accepted_at    TIMESTAMPTZ NOT NULL DEFAULT now(),
+  ip_address     INET
+);
+
+-- Hierarquia: Unidade → Local (Facility) → Serviço
+CREATE TABLE IF NOT EXISTS unit (
+  unit_id BIGSERIAL PRIMARY KEY,
+  name    TEXT NOT NULL,                    -- "Samar Porto Velho"
+  city    TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS facility (
+  facility_id BIGSERIAL PRIMARY KEY,
+  unit_id     BIGINT NOT NULL REFERENCES unit(unit_id) ON DELETE RESTRICT,
+  name        TEXT NOT NULL                -- "Hospital Samar", "Centro de Imagem", etc.
+);
+
+CREATE TABLE IF NOT EXISTS service (
+  service_id  BIGSERIAL PRIMARY KEY,
+  facility_id BIGINT NOT NULL REFERENCES facility(facility_id) ON DELETE RESTRICT,
+  name        TEXT NOT NULL                -- "Pronto Socorro", "Internação", "UTI Geral", ...
+);
+
+-- Atendimento (contexto do contato/visita)
+CREATE TABLE IF NOT EXISTS attendance (
+  attendance_id BIGSERIAL PRIMARY KEY,
+  person_id     BIGINT NOT NULL REFERENCES person(person_id) ON DELETE RESTRICT,
+  unit_id       BIGINT NOT NULL REFERENCES unit(unit_id) ON DELETE RESTRICT,
+  facility_id   BIGINT NOT NULL REFERENCES facility(facility_id) ON DELETE RESTRICT,
+  service_id    BIGINT NOT NULL REFERENCES service(service_id) ON DELETE RESTRICT,
+  attended_on   DATE   NOT NULL,
+  created_at    TIMESTAMPTZ NOT NULL DEFAULT now(),
+  CHECK (attended_on <= CURRENT_DATE)
+);
+CREATE INDEX IF NOT EXISTS idx_attendance_unit_fac_serv ON attendance(unit_id, facility_id, service_id);
+
+-- NPS independente e simples
+CREATE TABLE IF NOT EXISTS nps_response (
+  nps_id         BIGSERIAL PRIMARY KEY,
+  person_id      BIGINT REFERENCES person(person_id) ON DELETE SET NULL,
+  attendance_id  BIGINT REFERENCES attendance(attendance_id) ON DELETE SET NULL,
+  score          SMALLINT NOT NULL CHECK (score BETWEEN 0 AND 10),
+  comment        TEXT,
+  channel        channel NOT NULL DEFAULT 'web',
+  touchpoint     touchpoint NOT NULL DEFAULT 'pos_atendimento',
+  created_at     TIMESTAMPTZ NOT NULL DEFAULT now(),
+  ip_address     INET,
+  dedup_hash     TEXT,                              -- opcional p/ evitar duplicatas
+  UNIQUE (dedup_hash)
+);
+CREATE INDEX IF NOT EXISTS idx_nps_created     ON nps_response(created_at);
+CREATE INDEX IF NOT EXISTS idx_nps_attendance  ON nps_response(attendance_id);
+
+-- Catálogo de Pesquisas (versionadas)
+CREATE TABLE IF NOT EXISTS survey (
+  survey_id   BIGSERIAL PRIMARY KEY,
+  code        TEXT NOT NULL UNIQUE,               -- ex.: 'SATIS_2025_V1'
+  name        TEXT NOT NULL,
+  version     INTEGER NOT NULL DEFAULT 1,
+  is_active   BOOLEAN NOT NULL DEFAULT TRUE,
+  created_at  TIMESTAMPTZ NOT NULL DEFAULT now(),
+  metadata    JSONB NOT NULL DEFAULT '{}'::jsonb
+);
+
+-- Grupos de perguntas (atômicos, mas filtráveis por contexto)
+-- Observação: UI (BLOCOS/TELAS) não são persistidos; uso de group/sort_order dirige a interface.
+CREATE TABLE IF NOT EXISTS question_group (
+  group_id    BIGSERIAL PRIMARY KEY,
+  survey_id   BIGINT NOT NULL REFERENCES survey(survey_id) ON DELETE CASCADE,
+  name        TEXT NOT NULL,                      -- ex.: "Hospital > Pronto Socorro"
+  unit_id     BIGINT REFERENCES unit(unit_id) ON DELETE SET NULL,
+  facility_id BIGINT REFERENCES facility(facility_id) ON DELETE SET NULL,
+  service_id  BIGINT REFERENCES service(service_id) ON DELETE SET NULL,
+  sort_order  INTEGER NOT NULL DEFAULT 0
+);
+
+-- Perguntas
+CREATE TABLE IF NOT EXISTS question (
+  question_id   BIGSERIAL PRIMARY KEY,
+  group_id      BIGINT NOT NULL REFERENCES question_group(group_id) ON DELETE CASCADE,
+  code          TEXT NOT NULL,                    -- rótulo humano: "P2","P10" etc. (não é PK lógica)
+  text          TEXT NOT NULL,
+  required      BOOLEAN NOT NULL DEFAULT FALSE,
+  type          answer_type NOT NULL,
+  sort_order    INTEGER NOT NULL DEFAULT 0,
+  metadata      JSONB NOT NULL DEFAULT '{}'::jsonb,
+  UNIQUE (group_id, code)
+);
+
+-- Opções (Likert, múltipla escolha, etc.)
+CREATE TABLE IF NOT EXISTS question_option (
+  option_id    BIGSERIAL PRIMARY KEY,
+  question_id  BIGINT NOT NULL REFERENCES question(question_id) ON DELETE CASCADE,
+  code         TEXT NOT NULL,                     -- ex.: 'MS','S','I','INS','MI'
+  label        TEXT NOT NULL,                     -- ex.: "Muito Satisfatório"
+  numeric_val  SMALLINT,                          -- ex.: 5..1
+  sort_order   INTEGER NOT NULL DEFAULT 0,
+  UNIQUE (question_id, code)
+);
+
+-- Conjunto de respostas (uma submissão da pesquisa)
+CREATE TABLE IF NOT EXISTS response_set (
+  response_set_id BIGSERIAL PRIMARY KEY,
+  survey_id       BIGINT NOT NULL REFERENCES survey(survey_id) ON DELETE RESTRICT,
+  person_id       BIGINT REFERENCES person(person_id) ON DELETE SET NULL,
+  attendance_id   BIGINT REFERENCES attendance(attendance_id) ON DELETE SET NULL,
+  started_at      TIMESTAMPTZ NOT NULL DEFAULT now(),
+  completed_at    TIMESTAMPTZ,
+  channel         channel NOT NULL DEFAULT 'web',
+  source_ref      TEXT,                            -- UTM/campanha/outra origem
+  -- Ajuda a reduzir duplicatas acidentais
+  UNIQUE (survey_id, person_id, attendance_id, channel, started_at)
+);
+
+-- Respostas atômicas (EAV com campos por tipo)
+CREATE TABLE IF NOT EXISTS answer (
+  answer_id        BIGSERIAL PRIMARY KEY,
+  response_set_id  BIGINT NOT NULL REFERENCES response_set(response_set_id) ON DELETE CASCADE,
+  question_id      BIGINT NOT NULL REFERENCES question(question_id) ON DELETE RESTRICT,
+  option_id        BIGINT REFERENCES question_option(option_id) ON DELETE SET NULL, -- para likert, etc.
+  value_text       TEXT,
+  value_int        INTEGER,
+  value_date       DATE,
+  value_bool       BOOLEAN,
+  created_at       TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (response_set_id, question_id)
+);
+CREATE INDEX IF NOT EXISTS idx_answer_response ON answer(response_set_id);
+CREATE INDEX IF NOT EXISTS idx_answer_question ON answer(question_id);
+
+-- ============================================================
+-- TRIGGERS DE VALIDAÇÃO DE TIPO (coerência answer ↔ question)
+-- ============================================================
+
+-- Função: valida coerência entre question.type e colunas de answer
+CREATE OR REPLACE FUNCTION trg_answer_validate() RETURNS trigger AS $$
+DECLARE
+  qtype answer_type;
+BEGIN
+  SELECT type INTO qtype FROM question WHERE question_id = NEW.question_id;
+
+  -- Limpa campos que não serão usados por segurança (opcional)
+  IF qtype = 'likert5' THEN
+    -- exige option_id e ignora outros valores
+    IF NEW.option_id IS NULL THEN
+      RAISE EXCEPTION 'Para perguntas likert5, option_id é obrigatório (question_id=%).', NEW.question_id;
+    END IF;
+    NEW.value_text := NULL;
+    NEW.value_int  := NULL;
+    NEW.value_date := NULL;
+    NEW.value_bool := NULL;
+  ELSIF qtype = 'nps0_10' THEN
+    IF NEW.value_int IS NULL OR NEW.value_int < 0 OR NEW.value_int > 10 THEN
+      RAISE EXCEPTION 'Para perguntas nps0_10, value_int deve estar entre 0 e 10 (question_id=%).', NEW.question_id;
+    END IF;
+    NEW.option_id  := NULL;
+    NEW.value_text := NULL;
+    NEW.value_date := NULL;
+    NEW.value_bool := NULL;
+  ELSIF qtype = 'text' THEN
+    IF COALESCE(NEW.value_text,'') = '' THEN
+      RAISE EXCEPTION 'Para perguntas text, value_text é obrigatório (question_id=%).', NEW.question_id;
+    END IF;
+    NEW.option_id := NULL; NEW.value_int := NULL; NEW.value_date := NULL; NEW.value_bool := NULL;
+  ELSIF qtype = 'email' THEN
+    IF COALESCE(NEW.value_text,'') = '' OR NEW.value_text !~* '^[A-Z0-9._%+\-]+@[A-Z0-9.\-]+\.[A-Z]{2,}$' THEN
+      RAISE EXCEPTION 'Para perguntas email, value_text deve conter um e-mail válido (question_id=%).', NEW.question_id;
+    END IF;
+    NEW.option_id := NULL; NEW.value_int := NULL; NEW.value_date := NULL; NEW.value_bool := NULL;
+  ELSIF qtype = 'phone' THEN
+    -- Validação simples; refine conforme sua regra
+    IF COALESCE(NEW.value_text,'') = '' OR NEW.value_text !~ '^[0-9()+\-.\s]{8,}$' THEN
+      RAISE EXCEPTION 'Para perguntas phone, value_text deve conter um telefone válido (question_id=%).', NEW.question_id;
+    END IF;
+    NEW.option_id := NULL; NEW.value_int := NULL; NEW.value_date := NULL; NEW.value_bool := NULL;
+  ELSIF qtype = 'date' THEN
+    IF NEW.value_date IS NULL THEN
+      RAISE EXCEPTION 'Para perguntas date, value_date é obrigatório (question_id=%).', NEW.question_id;
+    END IF;
+    NEW.option_id := NULL; NEW.value_text := NULL; NEW.value_int := NULL; NEW.value_bool := NULL;
+  ELSIF qtype = 'boolean' THEN
+    IF NEW.value_bool IS NULL THEN
+      RAISE EXCEPTION 'Para perguntas boolean, value_bool é obrigatório (question_id=%).', NEW.question_id;
+    END IF;
+    NEW.option_id := NULL; NEW.value_text := NULL; NEW.value_int := NULL; NEW.value_date := NULL;
+  ELSIF qtype = 'int' THEN
+    IF NEW.value_int IS NULL THEN
+      RAISE EXCEPTION 'Para perguntas int, value_int é obrigatório (question_id=%).', NEW.question_id;
+    END IF;
+    NEW.option_id := NULL; NEW.value_text := NULL; NEW.value_date := NULL; NEW.value_bool := NULL;
+  ELSE
+    RAISE EXCEPTION 'Tipo de pergunta não suportado: % (question_id=%).', qtype, NEW.question_id;
+  END IF;
+
+  -- Se a pergunta é required, bloquear vazio apropriado
+  IF (SELECT required FROM question WHERE question_id = NEW.question_id) THEN
+    IF qtype IN ('text','email','phone')   AND COALESCE(NEW.value_text,'') = '' THEN RAISE EXCEPTION 'Pergunta obrigatória sem resposta.'; END IF;
+    IF qtype = 'date'                      AND NEW.value_date IS NULL THEN RAISE EXCEPTION 'Pergunta obrigatória sem resposta.'; END IF;
+    IF qtype = 'boolean'                   AND NEW.value_bool IS NULL THEN RAISE EXCEPTION 'Pergunta obrigatória sem resposta.'; END IF;
+    IF qtype IN ('int','nps0_10')          AND NEW.value_int  IS NULL THEN RAISE EXCEPTION 'Pergunta obrigatória sem resposta.'; END IF;
+    IF qtype = 'likert5'                   AND NEW.option_id  IS NULL THEN RAISE EXCEPTION 'Pergunta obrigatória sem resposta.'; END IF;
+  END IF;
+
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+DROP TRIGGER IF EXISTS trg_answer_validate_bi ON answer;
+CREATE TRIGGER trg_answer_validate_bi
+BEFORE INSERT OR UPDATE ON answer
+FOR EACH ROW
+EXECUTE FUNCTION trg_answer_validate();
+
+-- ============================================================
+-- SEEDS MÍNIMOS (exemplo) — ajuste conforme necessidade
+-- ============================================================
+
+-- Survey base
+INSERT INTO survey (code, name, version, is_active)
+VALUES ('SATIS_2025_V1','Pesquisa de Satisfação Rede Samar',1,TRUE)
+ON CONFLICT (code) DO NOTHING;
+
+-- Unidades (exemplo)
+INSERT INTO unit (name, city) VALUES
+ ('Samar Porto Velho','Porto Velho'),
+ ('Samar Ji-Paraná','Ji-Paraná'),
+ ('Samar Cacoal','Cacoal')
+ON CONFLICT DO NOTHING;
+
+-- Facilities principais para Porto Velho (repita conforme suas unidades)
+WITH u AS (SELECT unit_id FROM unit WHERE name='Samar Porto Velho')
+INSERT INTO facility (unit_id, name)
+SELECT u.unit_id, x.name FROM u
+JOIN (VALUES ('Hospital Samar'),('Centro Médico'),('Centro de Imagem'),
+             ('Laboratório Análise Clínica'),('Unidade Cardiologia'),('Unidade Oncologia')) AS x(name)
+ON CONFLICT DO NOTHING;
+
+-- Serviços típicos do Hospital (Porto Velho)
+WITH f AS (SELECT facility_id FROM facility WHERE name='Hospital Samar'
+           AND unit_id = (SELECT unit_id FROM unit WHERE name='Samar Porto Velho'))
+INSERT INTO service (facility_id, name)
+SELECT f.facility_id, s.name FROM f
+JOIN (VALUES ('Pronto Socorro'),('Internação'),('UTI Geral'),('UTI Neonatal'),('UTI Pediátrica'),('Cirurgia')) AS s(name)
+ON CONFLICT DO NOTHING;
+
+-- Grupos de pergunta (ex.: Hospital > Pronto Socorro)
+WITH s AS (
+  SELECT survey_id FROM survey WHERE code='SATIS_2025_V1'
+), ctx AS (
+  SELECT
+    (SELECT unit_id FROM unit WHERE name='Samar Porto Velho') AS unit_id,
+    (SELECT facility_id FROM facility WHERE name='Hospital Samar'
+      AND unit_id=(SELECT unit_id FROM unit WHERE name='Samar Porto Velho')) AS facility_id,
+    (SELECT service_id FROM service WHERE name='Pronto Socorro'
+      AND facility_id=(SELECT facility_id FROM facility WHERE name='Hospital Samar'
+      AND unit_id=(SELECT unit_id FROM unit WHERE name='Samar Porto Velho'))) AS service_id
+)
+INSERT INTO question_group (survey_id, name, unit_id, facility_id, service_id, sort_order)
+SELECT s.survey_id, 'Hospital > Pronto Socorro', ctx.unit_id, ctx.facility_id, ctx.service_id, 100
+FROM s, ctx
+RETURNING group_id
+\gset
+
+-- Perguntas do grupo PS (exemplo de 2 itens; adicione o restante no seu seed)
+INSERT INTO question (group_id, code, text, required, type, sort_order)
+VALUES
+ (:group_id, 'P10', 'Recepção', TRUE, 'likert5', 10),
+ (:group_id, 'P11', 'Tempo de espera', TRUE, 'likert5', 20)
+RETURNING question_id
+\gset
+
+-- Opções Likert padrão (5..1)
+INSERT INTO question_option (question_id, code, label, numeric_val, sort_order)
+VALUES
+ (:"question_id", 'MS','Muito Satisfatório',5,1),
+ (:"question_id", 'S', 'Satisfeito',4,2),
+ (:"question_id", 'I', 'Indiferente',3,3),
+ (:"question_id", 'INS','Insatisfeito',2,4),
+ (:"question_id", 'MI','Muito Insatisfeito',1,5);
+
+-- Exemplo de pergunta aberta global (comentário final P72)
+WITH s AS (SELECT survey_id FROM survey WHERE code='SATIS_2025_V1')
+INSERT INTO question_group (survey_id, name, sort_order)
+SELECT survey_id, 'Comentário Final', 10000 FROM s
+RETURNING group_id
+\gset
+
+INSERT INTO question (group_id, code, text, required, type, sort_order)
+VALUES (:group_id, 'P72', 'Deixe aqui sua crítica, sugestão ou elogio', FALSE, 'text', 10);
+
+-- ============================================================
+-- DICAS DE USO (fluxo mínimo)
+-- ============================================================
+-- 1) Crie/associe person + consent_log (política: https://lp.hospitalsamar.com.br/politica-de-privacidade/)
+-- 2) Registre attendance (unit/facility/service + attended_on).
+-- 3) NPS rápido: INSERT em nps_response (opcional person/attendance).
+-- 4) Pesquisa completa:
+--    - Crie response_set (survey_id + person/attendance)
+--    - Para cada pergunta renderizada na UI (por contexto), INSERT em answer obedecendo o tipo.
+--    - Ao final, UPDATE response_set SET completed_at=now().
+
+-- FIM
+
+
