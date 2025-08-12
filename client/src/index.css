@@ -9,14 +9,14 @@
   --card-foreground: hsl(210 25% 7.8431%);
   --popover: hsl(0 0% 100%);
   --popover-foreground: hsl(210 25% 7.8431%);
-  --primary: hsl(203.8863 88.2845% 53.1373%);
+  --primary: hsl(225 100% 20%);
   --primary-foreground: hsl(0 0% 100%);
   --secondary: hsl(210 25% 7.8431%);
   --secondary-foreground: hsl(0 0% 100%);
   --muted: hsl(240 1.9608% 90%);
   --muted-foreground: hsl(210 25% 7.8431%);
-  --accent: hsl(211.5789 51.3514% 92.7451%);
-  --accent-foreground: hsl(203.8863 88.2845% 53.1373%);
+  --accent: hsl(190 100% 95%);
+  --accent-foreground: hsl(225 100% 20%);
   --destructive: hsl(356.3033 90.5579% 54.3137%);
   --destructive-foreground: hsl(0 0% 100%);
   --border: hsl(201.4286 30.4348% 90.9804%);
@@ -50,9 +50,22 @@
   --tracking-normal: 0em;
   --spacing: 0.25rem;
   
-  /* Medical theme colors */
-  --medical-blue: hsl(212 100% 47%);
-  --medical-light-blue: hsl(201 100% 37%);
+  /* Samar Brand Colors */
+  --samar-navy: hsl(225 100% 20%);
+  --samar-navy-dark: hsl(225 100% 15%);
+  --samar-cyan: hsl(190 100% 50%);
+  --samar-cyan-light: hsl(190 100% 60%);
+  --samar-cyan-dark: hsl(190 100% 40%);
+  --samar-pink: hsl(345 100% 65%);
+  --samar-pink-light: hsl(345 100% 75%);
+  --samar-pink-dark: hsl(345 100% 55%);
+  --samar-gray-light: hsl(220 20% 95%);
+  --samar-gray: hsl(220 15% 85%);
+  --samar-gray-dark: hsl(220 15% 25%);
+  
+  /* Legacy medical colors for compatibility */
+  --medical-blue: hsl(225 100% 20%);
+  --medical-light-blue: hsl(190 100% 50%);
   --medical-success: hsl(122 39% 20%);
   --medical-warning: hsl(31 100% 48%);
   --medical-error: hsl(354 71% 51%);
@@ -116,38 +129,64 @@
 }
 
 @layer utilities {
+  /* Samar Navy */
+  .bg-samar-navy {
+    background-color: var(--samar-navy);
+  }
+  .text-samar-navy {
+    color: var(--samar-navy);
+  }
+  .border-samar-navy {
+    border-color: var(--samar-navy);
+  }
+  
+  /* Samar Cyan */
+  .bg-samar-cyan {
+    background-color: var(--samar-cyan);
+  }
+  .text-samar-cyan {
+    color: var(--samar-cyan);
+  }
+  .border-samar-cyan {
+    border-color: var(--samar-cyan);
+  }
+  
+  /* Samar Pink */
+  .bg-samar-pink {
+    background-color: var(--samar-pink);
+  }
+  .text-samar-pink {
+    color: var(--samar-pink);
+  }
+  .border-samar-pink {
+    border-color: var(--samar-pink);
+  }
+  
+  /* Legacy medical colors for compatibility */
   .bg-medical-blue {
     background-color: var(--medical-blue);
   }
-  
   .text-medical-blue {
     color: var(--medical-blue);
   }
-  
   .border-medical-blue {
     border-color: var(--medical-blue);
   }
-  
   .bg-medical-success {
     background-color: var(--medical-success);
   }
-  
   .text-medical-success {
     color: var(--medical-success);
   }
-  
   .bg-medical-warning {
     background-color: var(--medical-warning);
   }
-  
   .text-medical-warning {
     color: var(--medical-warning);
   }
-  
   .bg-medical-error {
     background-color: var(--medical-error);
   }
-  
   .text-medical-error {
     color: var(--medical-error);
   }

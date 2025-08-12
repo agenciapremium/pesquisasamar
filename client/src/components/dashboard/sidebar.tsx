@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { Hospital, BarChart3, Star, Building, ClipboardList, Vote, Users } from "lucide-react";
+import { SamarLogo } from "@/components/ui/samar-logo";
 
 interface SidebarProps {
   activeTab: string;
@@ -62,15 +63,13 @@ export default function Sidebar({ activeTab, onTabChange }: SidebarProps) {
   ];
 
   return (
-    <div className="w-64 bg-white shadow-lg border-r border-gray-200">
+    <div className="w-64 bg-white shadow-lg border-r border-samar-gray">
       <div className="p-6">
-        <div className="flex items-center space-x-3">
-          <div className="w-10 h-10 bg-medical-blue rounded-lg flex items-center justify-center">
-            <Hospital className="text-white h-6 w-6" />
-          </div>
-          <div>
-            <h1 className="text-lg font-semibold text-gray-900">Rede Samar</h1>
-            <p className="text-sm text-gray-500">Sistema de Pesquisa</p>
+        <div className="flex flex-col items-center space-y-2">
+          <SamarLogo size="lg" />
+          <div className="text-center">
+            <h1 className="text-lg font-semibold text-samar-navy">Sistema de Pesquisa</h1>
+            <p className="text-sm text-samar-gray-dark">NPS & Satisfação</p>
           </div>
         </div>
       </div>
@@ -79,7 +78,7 @@ export default function Sidebar({ activeTab, onTabChange }: SidebarProps) {
         {menuItems.map((section) => (
           <div key={section.category}>
             <div className="px-6 mb-4">
-              <h2 className="text-xs font-semibold text-gray-400 uppercase tracking-wide">
+              <h2 className="text-xs font-semibold text-samar-gray-dark uppercase tracking-wide">
                 {section.category}
               </h2>
             </div>
@@ -94,8 +93,8 @@ export default function Sidebar({ activeTab, onTabChange }: SidebarProps) {
                       href={item.href}
                       className={`flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors ${
                         isActive
-                          ? "text-medical-blue bg-blue-50"
-                          : "text-gray-600 hover:text-gray-900 hover:bg-gray-50"
+                          ? "text-samar-cyan bg-samar-cyan/10 border-r-2 border-samar-cyan"
+                          : "text-samar-gray-dark hover:text-samar-navy hover:bg-samar-gray-light"
                       }`}
                       onClick={() => onTabChange(item.id)}
                       data-testid={`nav-${item.id}`}

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { SamarLogo } from "@/components/ui/samar-logo";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import Sidebar from "@/components/dashboard/sidebar";
@@ -167,7 +168,7 @@ export default function UserManagement() {
   };
 
   return (
-    <div className="min-h-screen flex bg-gray-50">
+    <div className="min-h-screen flex bg-samar-gray-light">
       <Sidebar activeTab="user-management" onTabChange={() => {}} />
       
       <div className="flex-1 overflow-auto">

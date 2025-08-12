@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { SamarLogo } from "@/components/ui/samar-logo";
 import { useLocation } from "wouter";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
@@ -139,15 +140,18 @@ export default function SurveySatisfaction() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
+    <div className="min-h-screen bg-gradient-to-br from-samar-cyan/5 to-samar-navy/5 p-6">
       <div className="max-w-4xl mx-auto">
         <Card className="shadow-lg border-0">
           <CardContent className="p-8">
             <div className="mb-8">
-              <h1 className="text-2xl font-bold text-gray-900 mb-2">
+              <div className="flex justify-center mb-6">
+                <SamarLogo size="lg" />
+              </div>
+              <h1 className="text-2xl font-bold text-samar-navy mb-2 text-center">
                 Pesquisa de Satisfação
               </h1>
-              <p className="text-gray-600">
+              <p className="text-samar-gray-dark text-center">
                 Ajude-nos a melhorar nossos serviços com suas informações detalhadas
               </p>
             </div>
@@ -156,7 +160,7 @@ export default function SurveySatisfaction() {
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
                 {/* Dados Básicos */}
                 <div className="border-b border-gray-200 pb-8">
-                  <h2 className="text-xl font-semibold text-gray-900 mb-6">
+                  <h2 className="text-xl font-semibold text-samar-navy mb-6">
                     Dados Básicos
                   </h2>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { SamarLogo } from "@/components/ui/samar-logo";
 import { useLocation } from "wouter";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
@@ -66,23 +67,23 @@ export default function SurveyNPS() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex items-center justify-center p-6">
+    <div className="min-h-screen bg-gradient-to-br from-samar-cyan/10 to-samar-navy/10 flex items-center justify-center p-6">
       <div className="max-w-2xl w-full">
         <Card className="shadow-lg border-0">
           <CardContent className="p-8">
             <div className="text-center mb-8">
-              <div className="w-16 h-16 bg-medical-blue rounded-full flex items-center justify-center mx-auto mb-4">
-                <Hospital className="text-white text-2xl h-8 w-8" />
+              <div className="flex justify-center mb-6">
+                <SamarLogo size="xl" />
               </div>
-              <h1 className="text-2xl font-bold text-gray-900 mb-2">
-                Rede Hospitalar Samar
+              <h1 className="text-2xl font-bold text-samar-navy mb-2">
+                Sistema de Pesquisa NPS
               </h1>
-              <p className="text-gray-600">Crescemos com a sua opinião</p>
+              <p className="text-samar-gray-dark">Crescemos com a sua opinião</p>
             </div>
             
             <form onSubmit={handleSubmit} className="space-y-8">
               <div>
-                <Label className="block text-lg font-medium text-gray-900 mb-6 text-center">
+                <Label className="block text-lg font-medium text-samar-navy mb-6 text-center">
                   Em uma escala de 0 a 10, o quanto você recomendaria a Rede Hospitalar Samar para um amigo ou familiar?
                 </Label>
                 
