@@ -85,7 +85,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     });
   });
 
-  // Survey routes
+  // Public survey routes (no authentication required)
   app.post("/api/survey/nps", async (req, res) => {
     try {
       const npsData = z.object({
@@ -99,6 +99,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Public survey submission route
   app.post("/api/survey/satisfaction", async (req, res) => {
     try {
       const surveyData = insertSurveyResponseSchema.parse(req.body);
@@ -260,6 +261,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // System data routes
+  // Public route for units (needed for surveys)
   app.get("/api/units", async (req, res) => {
     try {
       const units = await storage.getUnits();
@@ -270,6 +272,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Public route for locations (needed for surveys)
   app.get("/api/locations/:unitId", async (req, res) => {
     try {
       const locations = await storage.getLocationsByUnit(req.params.unitId);
@@ -280,6 +283,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Public route for services (needed for surveys)
   app.get("/api/services/:locationId", async (req, res) => {
     try {
       const services = await storage.getServicesByLocation(req.params.locationId);
@@ -290,6 +294,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Public route for service details (needed for surveys)
   app.get("/api/service/:id", async (req, res) => {
     try {
       const service = await storage.getServiceById(req.params.id);

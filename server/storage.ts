@@ -261,6 +261,16 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getUnits(): Promise<Unit[]> {
+    // Check if units already exist
+    const existingUnits = await db.select().from(units);
+    if (existingUnits.length === 0) {
+      // Seed with Samar units
+      await db.insert(units).values([
+        { name: "Samar Porto Velho", code: "PVH" },
+        { name: "Samar Ji-Paraná", code: "JPR" },
+        { name: "Samar Cacoal", code: "CAC" }
+      ]);
+    }
     return await db.select().from(units).orderBy(units.name);
   }
 
